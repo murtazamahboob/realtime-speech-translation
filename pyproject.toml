@@ -1,0 +1,44 @@
+[build-system]
+requires = ["setuptools>=69"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "realtime-speech-translation"
+version = "1.0.0"
+description = "Real-time speech translation that runs fully offline: streaming ASR with a local-agreement commit rule, EN<->ES translation with glossary forcing and duration-aware dubbing, voice-preserving TTS, and a latency dashboard. No microphone, network or API key needed."
+readme = "README.md"
+requires-python = ">=3.10"
+license = "MIT"
+authors = [{ name = "Murtaza Mahboob" }]
+keywords = [
+    "speech-translation",
+    "realtime-translation",
+    "streaming-asr",
+    "voice-activity-detection",
+    "text-to-speech",
+    "machine-translation",
+    "offline-ai",
+    "python",
+    "numpy",
+]
+classifiers = [
+    "Development Status :: 4 - Beta",
+    "Intended Audience :: Developers",
+    "Topic :: Scientific/Engineering :: Artificial Intelligence",
+]
+dependencies = [
+    "numpy==1.26.4",
+]
+
+[project.optional-dependencies]
+dev = ["pytest==9.2.0"]
+
+[project.scripts]
+translate = "speechtranslate.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+pythonpath = ["src"]
+testpaths = ["tests"]
